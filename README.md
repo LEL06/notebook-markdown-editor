@@ -2,10 +2,9 @@
 
 The Notebook is a lightweight browser-based note-taking application. It provides a three-panel workspace with a file list, Markdown editor, and live preview. Notes are saved locally in the browser so users can write and organise Markdown without creating an account or using a server.
 
-## Live Links
+## 🌐 Live Demo
 
-- **Public GitHub repository:** [https://github.com/LEL06/notebook-markdown-editor](https://github.com/LEL06/notebook-markdown-editor)
-- **Live deployment:** Not deployed yet.
+**Live editor:** [https://lel06.github.io/notebook-markdown-editor/](https://lel06.github.io/notebook-markdown-editor/)
 
 ## 1. Instructions
 
@@ -14,11 +13,11 @@ The Notebook is a lightweight browser-based note-taking application. It provides
 - Node.js and npm installed.
 - A modern web browser.
 
-### Option 1: View the public GitHub repository
+### Option 1: Use the Live Demo (Easiest)
 
-Visit the project repository:
+Open the deployed editor directly:
 
-[https://github.com/LEL06/notebook-markdown-editor](https://github.com/LEL06/notebook-markdown-editor)
+[https://lel06.github.io/notebook-markdown-editor/](https://lel06.github.io/notebook-markdown-editor/)
 
 ### Option 2: Run the project locally
 
@@ -121,7 +120,7 @@ The application is designed for writers, developers, and students who need a sim
 
 ## 3. Justification of Tools
 
-### Development tools
+### Development Stack
 
 | Tool | Reason for use |
 |---|---|
@@ -132,87 +131,58 @@ The application is designed for writers, developers, and students who need a sim
 | Marked | Converts Markdown text into HTML for the live preview. It supports GitHub-Flavoured Markdown features such as tables and fenced code blocks. |
 | Highlight.js | Adds syntax highlighting to fenced Python, JavaScript, JSON, and other supported code blocks. |
 | Browser `localStorage` | Saves notes and theme preferences directly in the user’s browser without requiring a backend database. |
-| Git and GitHub | Git tracks the source code locally, while GitHub hosts the public repository for submission. |
+| GitHub Pages | Free, reliable static hosting with automatic HTTPS. Simple deployment directly from the repository. |
 
 ### AI tool
 
-I used ChatGPT/Codex as an iterative development assistant. It helped translate the assessment requirements into React components, troubleshoot Markdown rendering and syntax highlighting, improve the interface, and prepare the documentation.
+I used **ChatGPT/Codex** as an iterative development assistant. It helped translate the assessment requirements into React components, troubleshoot Markdown rendering and syntax highlighting, improve the interface, and prepare the documentation.
 
 ## 4. High-Level Approach
 
 ### Development Strategy
 
-I used an **iterative prompt-engineering approach** with a chain of focused prompts and implementation checks. 
-**Phase 1:** Requirements and initial architecture  
+I used an **iterative prompt-engineering approach** with multiple phases:  
+**Phase 1:** Initial Architecture  
 ⬇️  
-**Phase 2:** React implementation and core features  
+**Phase 2:** Note Management and Markdown Preview  
 ⬇️  
-**Phase 3:** Markdown examples and preview improvements  
+**Phase 3:** Testing and Rendering Fixes  
 ⬇️  
-**Phase 4:** Testing, debugging, and user-experience refinement  
+**Phase 4:** UI and Production Readiness  
 ⬇️  
-**Phase 5:** Documentation and Git preparation
+**Phase 5:** Documentation & Deployment
 
 ### Phase Breakdown
 
-**Phase 1: Requirements and Initial Architecture**
+**Phase 1: Initial Architecture**
 
-- Reviewed the assessment requirements and defined the project scope.
-- Identified the required three-panel layout: Files, Editor, and Preview.
-- Planned the main data model for a note: `id`, `title`, `content`, and `updatedAt`.
-- Chose React and Vite so the interface could be built from state-driven components.
+- Designed the three-panel React and Vite layout.
+- Planned React state for notes, the active file, search, theme, and save status.
+- Defined browser `localStorage` for persistent notes.
 
-**Phase 2: React Implementation and Core Features**
+**Phase 2: Note Management and Markdown Preview**
 
-- Created the React application entry point in `src/main.jsx`.
-- Added state for the notes, active note, search query, theme, delete dialog, and save status.
-- Implemented creating, selecting, editing, searching, and deleting notes.
-- Added automatic persistence with browser `localStorage`.
-- Added responsive CSS for desktop and smaller screens.
+- Added file creation, editing, searching, selecting, and deleting.
+- Added Marked for live Markdown preview.
+- Added Highlight.js for fenced code block syntax highlighting.
 
-**Phase 3: Markdown Examples and Preview Improvements**
+**Phase 3: Testing and Rendering Fixes**
 
-- Added Marked to convert Markdown into live preview HTML.
-- Added Highlight.js for syntax highlighting in fenced code blocks.
-- Created a Welcome Note containing headings, formatting, lists, links, blockquotes, tables, and code examples.
-- Created an Example Note explaining how to create and manage files.
-- Added dedicated styling so Markdown tables appear as real tables in the preview.
+- Tested Markdown formatting, tables, links, lists, and code blocks.
+- Fixed table rendering and syntax highlighting.
+- Fixed file ordering, dark-mode text contrast, and keyboard shortcuts.
 
-**Phase 4: Testing, Debugging, and Refinement**
+**Phase 4: UI and Production Readiness**
 
-- Built the project repeatedly with `npm run build` to catch syntax and integration errors.
-- Checked that tables, code blocks, themes, local saving, and file ordering behaved as expected.
-- Improved dark-mode contrast by changing the main text to white and using brighter secondary text.
-- Changed the new-note shortcut from `Ctrl + N` to `Ctrl + Alt + N` because browsers reserve `Ctrl + N` for opening a new tab.
-- Added a visible save status that changes from `Saving…` to `Saved just now` when `Ctrl + S` is pressed.
+- Added responsive design, themes, delete confirmation, and save status.
+- Added Example Note and Welcome to The Notebook starter files.
+- Verified the production build with `npm run build`.
 
-**Phase 5: Documentation and Git Preparation**
+**Phase 5: Documentation & Deployment**
 
-- Documented the tools, approach, prompts, instructions, and challenges in this README.
-- Added `.gitignore` rules for `node_modules`, `dist`, and `.env`.
-- Prepared the repository for a public GitHub submission.
-
-### Logic Structure
-
-The application uses a single React `App` component with state-driven rendering:
-
-```text
-App
-├── Files panel
-│   ├── Search notes
-│   ├── Create and select notes
-│   └── Delete notes
-├── Editor panel
-│   ├── Edit note title
-│   ├── Edit Markdown content
-│   └── Save to localStorage
-└── Preview panel
-    ├── Parse Markdown with Marked
-    ├── Highlight code with Highlight.js
-    └── Display formatted HTML
-```
-
-When the user edits a title or Markdown body, React updates the active note in state. The updated state is saved to `localStorage`, and the preview is re-rendered from the current Markdown content.
+- Created comprehensive README documentation.
+- Set up GitHub Pages deployment using GitHub Actions.
+- Tested the live React application.
 
 ## 5. Final Prompts
 
@@ -281,31 +251,66 @@ Please provide the complete updated code needed to fix these issues.
 
 ## 6. Challenges & Iterations
 
-### Establishing the React architecture
+### Challenge 1: Syntax Highlighting Not Working
 
-The application was structured around a React component and React state so the three-panel layout, file management, editor, and live preview could update dynamically while the user works.
+**Problem:**  
+Fenced code blocks appeared as plain text in the preview.
 
-### Markdown tables were not visually clear
+**Expected Output:**  
+Code keywords, strings, and functions should have different colours.
 
-The Markdown parser could create a table, but the preview did not have enough table styling. I added dedicated table CSS with borders, padding, header styling, and alternating row backgrounds.
+---
 
-### Syntax highlighting initially did not work
+#### Debugging Process
 
-The code blocks first appeared as plain text. I added Highlight.js, configured the Marked renderer to highlight fenced code blocks, and included a Highlight.js theme stylesheet.
+**Iteration 1:** Added Highlight.js to the React project  
+- Result: The library was available, but code blocks were still plain text.
 
-### Keyboard shortcut conflict
+**Iteration 2:** Added a custom Marked renderer for fenced code blocks  
+- Result: Code blocks received language classes and could be highlighted.
 
-`Ctrl + N` is reserved by browsers for opening a new tab. I changed the new-note shortcut to `Ctrl + Alt + N` on Windows or `Cmd + Option + N` on macOS so it can safely create a note inside the application.
+**Final Fix:**  
+Used `hljs.highlight()` for named languages, `highlightAuto()` as a fallback, and imported the Highlight.js theme stylesheet.
 
-### Git repository cleanup
+---
 
-The installed dependencies and build output were initially staged before `.gitignore` was added. I created `.gitignore` and removed `node_modules` and `dist` from Git tracking while keeping them available locally.
+### Challenge 2: Markdown Tables Were Not Visually Clear
+
+**Problem:**  
+The Markdown parser created the table structure, but the preview did not look like a clear table.
+
+**Solution:**  
+Added table borders, cell spacing, header styling, and alternating row backgrounds in `table.css`.
+
+---
+
+### Challenge 3: Browser Shortcut Conflict
+
+**Problem:**  
+`Ctrl + N` opened a new browser tab instead of creating a note.
+
+**Solution:**  
+Changed the shortcut to `Ctrl + Alt + N` on Windows or `Cmd + Option + N` on macOS.
+
+---
+
+### Challenge 4: Responsive Three-Panel Layout
+
+**Problem:**  
+The three panels needed to remain usable on smaller screens.
+
+**Solution:**  
+Added responsive CSS to stack the panels vertically on smaller devices.
 
 ## Project Structure
 
 ```text
 notebook-markdown-editor/
 ├── index.html          # Vite HTML entry point
+├── vite.config.js      # GitHub Pages base path configuration
+├── .github/
+│   └── workflows/
+│       └── deploy.yml  # Automatic GitHub Pages deployment workflow
 ├── src/
 │   ├── main.jsx        # React application and state management
 │   ├── styles.css      # Main layout and component styling
