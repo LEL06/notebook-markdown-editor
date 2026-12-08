@@ -1,0 +1,24 @@
+.preview-content table {
+  width: 100%;
+  margin: 18px 0;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.preview-content th,
+.preview-content td {
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.preview-content th {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.preview-content tr:nth-child(even) td {
+  background: var(--surface-2);
+}
